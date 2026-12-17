@@ -30,3 +30,8 @@ services:
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/wallos/db:/var/www/html/db
       - ${DATA_DIR:-/mnt/pool0/containers}/wallos/logos:/var/www/html/images/uploads/logos
+
+x-arcane:
+  icon: wallos
+  urls:
+    - https://${HOST:-wallos.${BASE_DOMAIN}}

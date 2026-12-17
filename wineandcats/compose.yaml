@@ -84,3 +84,13 @@ services:
       # Starting with PostgreSQL 18, the data directory is no longer /var/lib/postgresql/data but /var/lib/postgresql
       # and the image will automatically create a subdirectory for the data based on version
       - ${DATA_DIR:-/mnt/pool0/containers}/wineandcats-${STAGE}/db:/var/lib/postgresql
+
+x-arcane:
+  icon: https://${HOST:-${STAGE}.${BASE_DOMAIN}}/static/assets/icon/favicon.ico
+  urls:
+    - label: App
+      url: https://${HOST:-${STAGE}.${BASE_DOMAIN}}
+    - label: DB
+      url: https://db.${HOST:-${STAGE}.${BASE_DOMAIN}}?pgsql=db&username=gomp&db=gomp
+    - label: Source
+      url: https://github.com/chadweimer/gomp

@@ -33,3 +33,8 @@ services:
     restart: unless-stopped
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/homebox/data:/data
+
+x-arcane:
+  icon: homebox
+  urls:
+    - https://${HOST:-homebox.${BASE_DOMAIN}}

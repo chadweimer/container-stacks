@@ -25,3 +25,8 @@ services:
     restart: unless-stopped
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/termix:/app/data
+
+x-arcane:
+  icon: termix
+  urls:
+    - https://${HOST:-termix.${BASE_DOMAIN}}

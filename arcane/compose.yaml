@@ -85,3 +85,8 @@ services:
       - /run
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+
+x-arcane:
+  icon: arcane
+  urls:
+    - https://${HOST:-arcane.${BASE_DOMAIN}}

@@ -90,3 +90,8 @@ services:
     restart: unless-stopped
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/romm/mysql/data:/var/lib/mysql
+
+x-arcane:
+  icon: romm
+  urls:
+    - https://${HOST:-romm.${BASE_DOMAIN}}

@@ -313,3 +313,8 @@ services:
       - observe
     pull_policy: always
     restart: unless-stopped
+
+x-arcane:
+  icon: grafana-alloy
+  urls:
+    - https://${ALLOY_HOST:-alloy.${BASE_DOMAIN}}

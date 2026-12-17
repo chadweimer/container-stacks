@@ -131,3 +131,8 @@ services:
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/prometheus/config:/etc/prometheus
       - ${DATA_DIR:-/mnt/pool0/containers}/prometheus/data:/prometheus
+
+x-arcane:
+  icon: grafana
+  urls:
+    - https://${HOST:-grafana.${BASE_DOMAIN}}

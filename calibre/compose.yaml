@@ -35,3 +35,8 @@ services:
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/calibre/data:/config
       - ${MEDIA_DIR:-/mnt/pool1/media}/library/calibre:/books
+
+x-arcane:
+  icon: calibre
+  urls:
+    - https://${HOST:-calibre.${BASE_DOMAIN}}

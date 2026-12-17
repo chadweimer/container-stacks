@@ -31,3 +31,8 @@ services:
       - ${MEDIA_DIR:-/mnt/pool1/media}/library:/data/library
       - ${DATA_DIR:-/mnt/pool0/containers}/jellyfin/cache:/cache
       - ${DATA_DIR:-/mnt/pool0/containers}/jellyfin:/config
+
+x-arcane:
+  icon: jellyfin
+  urls:
+    - https://${HOST:-jellyfin.${BASE_DOMAIN}}

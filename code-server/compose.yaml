@@ -26,3 +26,8 @@ services:
       - ${DATA_DIR:-/mnt/pool0/containers}/coder/.local:/home/coder/.local
       - /mnt/pool0:/mnt/pool0
       - /mnt/pool1:/mnt/pool1
+
+x-arcane:
+  icon: visual-studio-code
+  urls:
+    - https://${HOST:-coder.${BASE_DOMAIN}}

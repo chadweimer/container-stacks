@@ -243,3 +243,6 @@ services:
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/traefik/config:/app
       - ${DATA_DIR:-/mnt/pool0/containers}/traefik/le:/letsencrypt
+
+x-arcane:
+  icon: traefik

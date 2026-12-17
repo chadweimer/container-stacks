@@ -19,3 +19,8 @@ services:
     restart: unless-stopped
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/upsnap/data:/app/pb_data
+
+x-arcane:
+  icon: upsnap
+  urls:
+    - https://${HOST:-upsnap.${BASE_DOMAIN}}

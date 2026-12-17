@@ -48,3 +48,8 @@ services:
       - ${BACKUP_DIR:-/mnt/pool0/backups}:/mnt/backups
       - ${MEDIA_DIR:-/mnt/pool1/media}/library:/mnt/media
       - /mnt/pool1/share/sync:/mnt/tmp/sync
+
+x-arcane:
+  icon: syncthing
+  urls:
+    - https://${HOST:-syncthing.${BASE_DOMAIN}}

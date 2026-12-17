@@ -18,3 +18,8 @@ services:
       - public
     pull_policy: always
     restart: unless-stopped
+
+x-arcane:
+  icon: it-tools
+  urls:
+    - https://${HOST:-it-tools.${BASE_DOMAIN}}

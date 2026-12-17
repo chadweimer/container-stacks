@@ -31,3 +31,8 @@ services:
     restart: unless-stopped
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/uptime-kuma:/app/data
+
+x-arcane:
+  icon: uptime-kuma
+  urls:
+    - https://${HOST:-uptime-kuma.${BASE_DOMAIN}}

@@ -38,3 +38,6 @@ services:
     restart: unless-stopped
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/tailscale:/var/lib/tailscale
+
+x-arcane:
+  icon: tailscale

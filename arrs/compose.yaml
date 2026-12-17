@@ -351,3 +351,25 @@ services:
     restart: unless-stopped
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/transmission/gluetun:/gluetun
+
+x-arcane:
+  icon: seerr
+  urls:
+    - label: Bazarr
+      url: https://${BAZARR_HOST:-bazarr.${BASE_DOMAIN}}
+    - label: Cleanuparr
+      url: https://${CLEANUPARR_HOST:-cleanuparr.${BASE_DOMAIN}}
+    - label: Maintainerr
+      url: https://${MAINTAINERR_HOST:-maintainerr.${BASE_DOMAIN}}
+    - label: Prowlarr
+      url: https://${PROWLARR_HOST:-prowlarr.${BASE_DOMAIN}}
+    - label: Radarr
+      url: https://${RADARR_HOST:-radarr.${BASE_DOMAIN}}
+    - label: Seerr
+      url: https://${SEERR_HOST:-seerr.${BASE_DOMAIN}}
+    - label: Sonarr
+      url: https://${SONARR_HOST:-sonarr.${BASE_DOMAIN}}
+    - label: Tdar
+      url: https://${TDARR_HOST:-tdarr.${BASE_DOMAIN}}
+    - label: Transmission
+      url: https://${TRANSMISSION_HOST:-transmission.${BASE_DOMAIN}}

@@ -28,3 +28,8 @@ services:
     restart: unless-stopped
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/homepage:/app/config
+
+x-arcane:
+  icon: homepage
+  urls:
+    - https://${HOST:-home.${BASE_DOMAIN}}

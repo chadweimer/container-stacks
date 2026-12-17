@@ -94,3 +94,8 @@ services:
     restart: unless-stopped
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/scrutiny/config:/opt/scrutiny/config
+
+x-arcane:
+  icon: scrutiny
+  urls:
+    - https://${HOST:-scrutiny.${BASE_DOMAIN}}

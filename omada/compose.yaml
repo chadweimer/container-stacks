@@ -71,3 +71,8 @@ services:
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/omada/data:/opt/tplink/EAPController/data
       - ${DATA_DIR:-/mnt/pool0/containers}/omada/config:/opt/tplink/EAPController/logs
+
+x-arcane:
+  icon: omada
+  urls:
+    - https://${HOST:-omada.${BASE_DOMAIN}}
