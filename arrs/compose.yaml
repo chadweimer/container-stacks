@@ -369,7 +369,7 @@ x-arcane:
       url: https://${SEERR_HOST:-seerr.${BASE_DOMAIN}}
     - label: Sonarr
       url: https://${SONARR_HOST:-sonarr.${BASE_DOMAIN}}
-    - label: Tdar
+    - label: Tdarr
       url: https://${TDARR_HOST:-tdarr.${BASE_DOMAIN}}
     - label: Transmission
       url: https://${TRANSMISSION_HOST:-transmission.${BASE_DOMAIN}}

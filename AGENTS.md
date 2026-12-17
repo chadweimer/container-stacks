@@ -42,7 +42,7 @@ Traefik is configured in `proxy/compose.yaml`. ACME DNS-01 challenges and wildca
 * **Multi-Service Stacks**: If a stack contains multiple web services (e.g., `arrs`, `ollama`), prefix the host variable with the service name:
   * `traefik.http.routers.radarr.rule: Host(`${RADARR_HOST:-radarr.${BASE_DOMAIN}}`)`
   * `traefik.http.routers.sonarr.rule: Host(`${SONARR_HOST:-sonarr.${BASE_DOMAIN}}`)`
-* **Internal URLs & Dashboards**: Container environment variables defining public URLs (such as `APP_URL`, `PublishedServerUrl`) and Homepage dashboard links (`homepage.href`) must use the same Host pattern:
+* **Internal URLs & Dashboards**: Container environment variables defining public URLs (such as `APP_URL`, `PublishedServerUrl`), Homepage dashboard links (`homepage.href`), and Arcane project links (`x-arcane.urls`) must use the same Host pattern:
   ```yaml
   homepage.href: https://${HOST:-<service>.${BASE_DOMAIN}}
   ```
@@ -114,6 +114,7 @@ Every stack directory `<stack_name>/` must contain exactly four files:
    * Service definitions using standard Compose v2 syntax.
    * `container_name: <name>` for predictable DNS and container naming.
    * `pull_policy: always` and `restart: unless-stopped`.
+   * Top-level `x-arcane` metadata block at the end of the file (see below).
 2. **`example.env`**:
    * Required variables at the top without comments (e.g. `BASE_DOMAIN=example.com`, `API_KEY=key`).
    * Optional variables commented out under `# The following are optional and override defaults`.
@@ -132,6 +133,30 @@ Every stack directory `<stack_name>/` must contain exactly four files:
      ```
 4. **`README.md`**:
    * Setup instructions, prerequisites, default ports, and links to upstream documentation. Ensures `documentation_url` in `registry.json` is never a dead link.
+
+### Arcane Metadata (`x-arcane`)
+Place a top-level `x-arcane:` block at the bottom of `compose.yaml` (after `services:`):
+
+* **`icon`** *(required)*: An icon catalog slug (e.g., `jellyfin`, `grafana-alloy`, `visual-studio-code`) or an absolute HTTPS URL if no catalog icon exists.
+* **`urls`** *(when the stack exposes web UIs)*:
+  * **Single web UI stack**: Plain URL list entry using the standard Host pattern:
+    ```yaml
+    x-arcane:
+      icon: <icon-slug>
+      urls:
+        - https://${HOST:-<service>.${BASE_DOMAIN}}
+    ```
+  * **Multi-service web UI stack** (or stacks with additional links such as DB or Source): Objects with `label` and `url` keys (prefer alphabetical order by `label` for multi-service stacks):
+    ```yaml
+    x-arcane:
+      icon: <icon-slug>
+      urls:
+        - label: Radarr
+          url: https://${RADARR_HOST:-radarr.${BASE_DOMAIN}}
+        - label: Sonarr
+          url: https://${SONARR_HOST:-sonarr.${BASE_DOMAIN}}
+    ```
+  * **Headless / non-web stacks** (e.g., `cloudflared`, `tailscale`, `arcane-agent`): Omit `urls` (provide `icon` only), unless linking an external management dashboard.
 
 ---
 

@@ -26,3 +26,8 @@ services:
       - ${DATA_DIR:-/mnt/pool0/containers}/filebrowser:/database
       - /mnt/pool0:/srv/pool0
       - /mnt/pool1:/srv/pool1
+
+x-arcane:
+  icon: file-browser
+  urls:
+    - https://${HOST:-files.${BASE_DOMAIN}}

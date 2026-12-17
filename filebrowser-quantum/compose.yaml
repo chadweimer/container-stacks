@@ -100,3 +100,8 @@ services:
       - public
     pull_policy: always
     restart: unless-stopped
+
+x-arcane:
+  icon: filebrowser-quantum
+  urls:
+    - https://${FILEBROWSER_HOST:-files.${BASE_DOMAIN}}

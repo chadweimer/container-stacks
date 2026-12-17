@@ -36,3 +36,8 @@ services:
     restart: unless-stopped
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/portainer:/data
+
+x-arcane:
+  icon: portainer
+  urls:
+    - https://${HOST:-portainer.${BASE_DOMAIN}}

@@ -50,3 +50,8 @@ services:
     user: '${PUID:-568}:${PGID:-568}'
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/open-webui:/app/backend/data
+
+x-arcane:
+  icon: ollama
+  urls:
+    - https://${OPENWEBUI_HOST:-open-webui.${BASE_DOMAIN}}

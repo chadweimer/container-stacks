@@ -34,3 +34,8 @@ services:
       - ${DATA_DIR:-/mnt/pool0/containers}/vikunja/cache:/.cache
       - ${DATA_DIR:-/mnt/pool0/containers}/vikunja/db:/db
       - ${DATA_DIR:-/mnt/pool0/containers}/vikunja/files:/app/vikunja/files
+
+x-arcane:
+  icon: vikunja
+  urls:
+    - https://${HOST:-vikunja.${BASE_DOMAIN}}

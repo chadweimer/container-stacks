@@ -24,3 +24,6 @@ services:
 
 volumes:
   arcane-data:
+
+x-arcane:
+  icon: arcane

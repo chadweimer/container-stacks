@@ -55,7 +55,17 @@ services:
     user: '${PUID:-568}:${PGID:-568}'
     volumes:
       - ${DATA_DIR:-/mnt/pool0/containers}/<stack_name>:/config
+
+x-arcane:
+  icon: <stack_name>
+  urls:
+    - https://${HOST:-<stack_name>.${BASE_DOMAIN}}
 ```
+
+*Notes on `x-arcane`:*
+* Use an icon catalog slug (or an absolute HTTPS URL if no catalog icon exists) for `icon`.
+* For multi-service stacks with multiple web UIs, use `- label: <Display Name>` and `url: https://${<SERVICE>_HOST:-<service>.${BASE_DOMAIN}}` entries.
+* For headless stacks without a web UI, omit `urls`.
 
 ### Step 3: Create `example.env`
 Write `<stack_name>/example.env`:
@@ -162,3 +172,9 @@ Run these checks to ensure any stack complies with repository conventions:
 
 4. **Check for Documentation URL Validity**:
    Ensure `<stack_name>/README.md` exists so downstream Arcane links do not 404.
+
+5. **Check for Arcane Metadata (`x-arcane`)**:
+   ```bash
+   git grep -n "^x-arcane:" <stack_name>/compose.yaml
+   ```
+   *(Verify a top-level `x-arcane` block exists with `icon` set, and that `urls` covers all exposed web UIs using the same Host variables as Traefik and Homepage).*
