@@ -23,7 +23,6 @@ services:
       timeout: 3s
     image: ghcr.io/getarcaneapp/manager:${IMAGE_TAG:-latest}
     labels:
-      com.getarcaneapp.arcane.updater: false
       homepage.group: Network
       homepage.href: https://${HOST:-arcane.${BASE_DOMAIN}}
       homepage.icon: arcane.png
@@ -77,8 +76,6 @@ services:
         - '--tries=1'
         - 'http://localhost:2375/_ping'
     image: ghcr.io/linuxserver/socket-proxy:${DOCKER_PROXY_IMAGE_TAG:-latest}
-    labels:
-      com.getarcaneapp.arcane.updater: false
     networks:
       - arcane
     pull_policy: always
