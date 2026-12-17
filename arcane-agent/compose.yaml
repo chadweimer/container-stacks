@@ -7,6 +7,12 @@ services:
       ARCANE_AGENT: true
       ARCANE_AGENT_TOKEN: ${ARCANE_AGENT_TOKEN}
       ARCANE_MANAGER_API_URL: ${ARCANE_MANAGER_API_URL}
+    healthcheck:
+      interval: 10s
+      retries: 5
+      start_period: 15s
+      test: ['CMD', './arcane-agent', 'health', '--timeout', '2s']
+      timeout: 3s
     image: ghcr.io/getarcaneapp/agent:${IMAGE_TAG:-latest}
     ports:
       - '3553:3553'

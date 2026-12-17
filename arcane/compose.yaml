@@ -19,11 +19,7 @@ services:
       interval: 10s
       retries: 5
       start_period: 15s
-      test:
-        - 'CMD'
-        - 'curl'
-        - '-fsS'
-        - 'http://localhost:3552/api/health'
+      test: ['CMD', './arcane', 'health', '--timeout', '2s']
       timeout: 3s
     image: ghcr.io/getarcaneapp/manager:${IMAGE_TAG:-latest}
     labels:
